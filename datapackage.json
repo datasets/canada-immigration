@@ -167,8 +167,8 @@
   "views": [
     {
       "name": "immigrants-and-temporary-residents",
-      "title": "Canada admitted a record 480,000 immigrants in 2024; by 2025 the number of temporary residents was shrinking",
-      "description": "Immigrants admitted and the net change in non-permanent (temporary) residents, Canada, each calendar year (Statistics Canada, Table 17-10-0040-01). Immigrants from 1946; temporary residents from 1972. 2025 immigrant figures are final; temporary-resident figures are updated and may be revised.",
+      "title": "Canada admitted 480,000 immigrants in 2024, the most since 1946; by 2025 its temporary residents were shrinking in number",
+      "description": "Immigrants admitted and the net change in the number of temporary residents (workers, students, asylum claimants), Canada, each calendar year, from Statistics Canada. Temporary residents from 1972.",
       "resourceName": "annual",
       "specType": "plot",
       "spec": {
@@ -181,7 +181,11 @@
         "y": {
           "grid": true,
           "label": "People per year",
-          "tickFormat": ",.0f"
+          "tickFormat": ",.0f",
+          "domain": [
+            -200000,
+            800000
+          ]
         },
         "marks": [
           {
@@ -255,7 +259,7 @@
               {
                 "year": 2025,
                 "v": -89445,
-                "label": "-90,000 in 2025"
+                "label": "−90,000 in 2025"
               }
             ],
             "x": "year",
@@ -263,7 +267,7 @@
             "text": "label",
             "textAnchor": "end",
             "dx": -8,
-            "dy": 12,
+            "dy": 18,
             "fill": "#d97706"
           },
           {
@@ -281,7 +285,8 @@
             "dy": -10,
             "fill": "#4f46e5"
           }
-        ]
+        ],
+        "marginBottom": 36
       }
     }
   ]
