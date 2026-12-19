@@ -1,0 +1,288 @@
+{
+  "name": "canada-immigration",
+  "title": "Canada Immigrants, Emigrants and Temporary Residents, Quarterly since 1946",
+  "description": "Canada admitted about 480,000 permanent immigrants in 2024, the most in any year since records began in 1946, then fell to 390,000 in 2025. Temporary residents swung harder: their number grew by about 760,000 in 2023, but in 2025 more left or moved to permanent status than arrived, so it shrank by about 90,000. Statistics Canada's quarterly estimates of immigrants, emigrants, returning emigrants and the net change in non-permanent residents, for Canada since 1946 and every province and territory, with calendar-year totals for Canada. Updated quarterly.",
+  "version": "2026.12.0",
+  "status": "monitored",
+  "keywords": [
+    "Canada immigration",
+    "Canada immigrants per year",
+    "Canada immigration record 2024",
+    "temporary residents Canada",
+    "non-permanent residents",
+    "international students Canada",
+    "Canada emigration",
+    "immigration by province",
+    "Statistics Canada migration",
+    "Canada immigration levels plan",
+    "net international migration Canada",
+    "Canada population growth"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "title": "Statistics Canada Open Licence (reuse including commercial, with attribution: \"Source: Statistics Canada, Table 17-10-0040-01\"), https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Canada, Table 17-10-0040-01 Estimates of the components of international migration, quarterly",
+      "path": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "quarterly": {
+          "key": [
+            "date",
+            "region"
+          ],
+          "dateField": "date"
+        },
+        "annual": {
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Canada, components of international migration by calendar year, 1946-2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year (sum of its four quarters)."
+          },
+          {
+            "name": "immigrants",
+            "type": "integer",
+            "description": "Immigrants admitted during the year."
+          },
+          {
+            "name": "emigrants",
+            "type": "integer",
+            "description": "Emigrants during the year (blank before 1952)."
+          },
+          {
+            "name": "net_emigration",
+            "type": "integer",
+            "description": "Emigrants minus returning emigrants, plus net temporary emigration from July 1991 to June 2016 (blank before 1972)."
+          },
+          {
+            "name": "net_non_permanent_residents",
+            "type": "integer",
+            "description": "Change in the number of non-permanent (temporary) residents over the year (blank before 1972)."
+          },
+          {
+            "name": "net_international_migration",
+            "type": "integer",
+            "description": "Immigrants minus net emigration plus net non-permanent residents, Statistics Canada's definition (blank before 1972)."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "quarterly",
+      "path": "data/quarterly.csv",
+      "title": "Components of international migration by quarter, Canada and each province and territory, 1946-2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the quarter (Q1 = January to March, and so on)."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Canada, or a province or territory. Northwest Territories and Nunavut are combined before July 1991 and separate from then."
+          },
+          {
+            "name": "immigrants",
+            "type": "integer",
+            "description": "People granted permanent residence (landed immigrants) who arrived or were already living in the region during the quarter. From 1946."
+          },
+          {
+            "name": "emigrants",
+            "type": "integer",
+            "description": "People leaving Canada to live abroad. From July 1951; from July 2016 includes short-term emigrants previously counted in net temporary emigration."
+          },
+          {
+            "name": "returning_emigrants",
+            "type": "integer",
+            "description": "Former emigrants who came back to live in Canada. From July 1971."
+          },
+          {
+            "name": "net_temporary_emigration",
+            "type": "integer",
+            "description": "Net number of people abroad temporarily, July 1991 to June 2016 only (later folded into emigrants and returning emigrants)."
+          },
+          {
+            "name": "net_emigration",
+            "type": "integer",
+            "description": "Emigrants minus returning emigrants (plus net temporary emigration, July 1991 to June 2016). From July 1971."
+          },
+          {
+            "name": "net_non_permanent_residents",
+            "type": "integer",
+            "description": "Change in the number of non-permanent residents (work and study permit holders, asylum claimants, protected persons and their families). Negative when outflows exceed inflows. From July 1971."
+          },
+          {
+            "name": "non_permanent_residents_in",
+            "type": "integer",
+            "description": "Non-permanent residents arriving. From July 2021."
+          },
+          {
+            "name": "non_permanent_residents_out",
+            "type": "integer",
+            "description": "Non-permanent residents leaving Canada, becoming permanent residents, or (asylum claimants and protected persons) losing their status. From July 2021."
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "region"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "immigrants-and-temporary-residents",
+      "title": "Canada admitted a record 480,000 immigrants in 2024; by 2025 the number of temporary residents was shrinking",
+      "description": "Immigrants admitted and the net change in non-permanent (temporary) residents, Canada, each calendar year (Statistics Canada, Table 17-10-0040-01). Immigrants from 1946; temporary residents from 1972. 2025 immigrant figures are final; temporary-resident figures are updated and may be revised.",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 64,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "People per year",
+          "tickFormat": ",.0f"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 0
+              }
+            ],
+            "y": "y",
+            "stroke": "#111827"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "immigrants",
+            "stroke": "#4f46e5",
+            "strokeWidth": 2,
+            "tip": true
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "net_non_permanent_residents",
+            "stroke": "#d97706",
+            "strokeWidth": 2,
+            "tip": true,
+            "filter": [
+              {
+                "field": "year",
+                "gte": 1972
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 483654,
+                "label": "Immigrants: 480,000 in 2024"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -8,
+            "dy": -8,
+            "fill": "#4f46e5"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2023,
+                "v": 756689,
+                "label": "Temporary residents: +760,000 in 2023"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -8,
+            "fill": "#d97706"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "v": -89445,
+                "label": "-90,000 in 2025"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -8,
+            "dy": 12,
+            "fill": "#d97706"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1957,
+                "v": 282164,
+                "label": "1957: 280,000"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "fill": "#4f46e5"
+          }
+        ]
+      }
+    }
+  ]
+}
